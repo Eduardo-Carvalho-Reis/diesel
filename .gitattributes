@@ -1,0 +1,5 @@
+# Sempre LF (os scripts .sh rodam no Linux do VPS)
+* text=auto eol=lf
+*.ps1 text eol=crlf
+*.png binary
+*.jpg binary

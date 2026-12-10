@@ -1,0 +1,18 @@
+node_modules/
+.env
+uploads/
+~$*
+*.log
+server/db/setup-mysql-local.sql
+web/dist/
+uploads-teste/
+
+# Pacote de envio ao VPS (gerado por deploy/empacotar.ps1)
+controle-diesel.tar.gz
+# Configurações locais do editor/assistente
+.claude/
+# Planilhas com dados reais da obra (não vão para o repositório)
+*.xlsx
+# Qualquer arquivo de ambiente com senhas (o exemplo .env.example vai)
+.env.*
+!.env.example

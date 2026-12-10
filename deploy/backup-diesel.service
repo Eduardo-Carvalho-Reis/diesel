@@ -1,0 +1,9 @@
+[Unit]
+Description=Backup diário do Controle de Diesel (banco + fotos)
+After=mysql.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/backup-diesel
+Nice=10
+IOSchedulingClass=idle

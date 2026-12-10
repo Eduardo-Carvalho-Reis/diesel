@@ -1,0 +1,17 @@
+{
+  "name": "Comboio — Controle de Diesel",
+  "short_name": "Comboio",
+  "description": "Abastecimentos, recebimentos e medições do caminhão comboio, mesmo sem internet.",
+  "lang": "pt-BR",
+  "start_url": "/celular/",
+  "scope": "/celular/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F4F6F9",
+  "theme_color": "#1F3864",
+  "icons": [
+    { "src": "/celular/icone-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/celular/icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/celular/icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

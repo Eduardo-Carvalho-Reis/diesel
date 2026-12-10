@@ -1,0 +1,18 @@
+# HTTPS automático (Let's Encrypt). O domínio precisa apontar (registro A) para o IP deste VPS.
+DOMINIO_AQUI {
+	encode gzip
+	request_body {
+		max_size 25MB
+	}
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		-Server
+	}
+	reverse_proxy 127.0.0.1:3000
+	log {
+		output file /var/log/caddy/controle-diesel.log {
+			roll_size 20MiB
+			roll_keep 5
+		}
+	}
+}

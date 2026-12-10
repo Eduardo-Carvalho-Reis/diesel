@@ -1,0 +1,35 @@
+{
+  "name": "controle-diesel-server",
+  "version": "1.0.0",
+  "description": "API do sistema de controle de abastecimento de diesel",
+  "scripts": {
+    "db:sql": "node scripts/print-sql.js",
+    "db:migrate": "knex migrate:latest",
+    "db:rollback": "knex migrate:rollback --all",
+    "db:seed": "knex seed:run",
+    "db:test": "node scripts/testar-banco.js",
+    "trocar-senha": "node scripts/trocar-senha.js",
+    "test": "node --test --test-concurrency=1 tests/api.test.js",
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "iniciar-producao": "node scripts/iniciar-producao.js"
+  },
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.5",
+    "helmet": "^9.0.0",
+    "jsonwebtoken": "^9.0.3",
+    "knex": "^3.3.0",
+    "mysql2": "^3.26.4",
+    "zod": "^4.6.7"
+  },
+  "private": true,
+  "devDependencies": {
+    "supertest": "^7.3.2"
+  }
+}
