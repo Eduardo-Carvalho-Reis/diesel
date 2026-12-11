@@ -17,6 +17,7 @@ const { transacaoUnica, comTransacao } = require('./transacao');
 const servMov = require('./movimentos');
 const servMed = require('./medicoes');
 const auditoria = require('./auditoria');
+const media = require('./importacaoMedia');
 
 const ORIGEM = 'IMPORTACAO';
 const norm = (s) => String(s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').trim().toUpperCase();
@@ -74,8 +75,12 @@ function lerPlanilha(buf) {
   try { planilha = lerXlsx(buf); } catch {
     throw erro.validacao('Não consegui abrir o arquivo. Envie a planilha no formato .xlsx (Excel).');
   }
+  // Outro formato conhecido: planilha MÉDIA DE ABASTECIMENTOS (Controle + Equipamentos + uma ficha por máquina)
+  if (media.reconhece(planilha)) {
+    try { return media.ler(planilha); } catch (e) { throw erro.validacao(e.message); }
+  }
   const cad = aba(planilha, 'Cadastro'); const lanc = aba(planilha, 'Lançamentos'); const med = aba(planilha, 'Medições');
-  if (!cad || !lanc) throw erro.validacao('Esta não parece a planilha de controle de diesel: faltam as abas "Cadastro" e "Lançamentos".');
+  if (!cad || !lanc) throw erro.validacao('Formato de planilha não reconhecido. O sistema importa a planilha padrão (abas "Cadastro" e "Lançamentos") e a planilha MÉDIA DE ABASTECIMENTOS (abas "Controle", "Equipamentos" e uma ficha por máquina).');
   const problemas = []; const avisos = [];
   const problema = (abaNome, linha, mensagem) => problemas.push({ aba: abaNome, linha, mensagem });
 

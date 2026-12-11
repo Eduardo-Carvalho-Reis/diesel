@@ -795,3 +795,33 @@ test('26. parâmetros errados: litros acima do tanque, 2º abastecimento imposs�
   const dados = esperar(await api('get', `/obras/${o}/app-dados`, 'admin'), 200);
   assert.equal(Number(dados.equipamentos.find((e) => e.codigo === 'EH-A').capacidade_tanque_l), 400);
 });
+
+test('27. importação da planilha MÉDIA DE ABASTECIMENTOS (outro formato)', async () => {
+  const { planilhaMedia } = require('./planilhaAntiga');
+  const o = esperar(await api('post', '/obras', 'admin', { codigo: 'OBRA-MED', nome: 'Obra formato média' }), 201).id;
+  const enviar = (buf) => api('post', `/obras/${o}/importacao/analisar`, 'admin')
+    .set('Content-Type', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet').send(buf);
+  const conf = esperar(await enviar(planilhaMedia()), 200);
+  assert.deepEqual(conf.problemas, []);
+  assert.equal(conf.parametros.formato, 'MEDIA');
+  assert.equal(conf.parametros.comboio_codigo, 'CL-07');
+  assert.deepEqual(conf.linhas, { SALDO_INICIAL: 2, ENTRADA: 1, TRANSFERENCIA: 2, ABASTECIMENTO: 7, CORRECAO: 1, MEDICAO: 0 });
+  const av = conf.avisos.join('\n');
+  assert.match(av, /Comboio CL-07: 1 correç/); // recebeu mais do que cabe: fica explícito
+  assert.match(av, /sem estar na ficha de nenhuma máquina/);
+  assert.match(av, /Fichas sem nenhum abastecimento \(ignoradas\): CB-99/);
+  const fim = esperar(await api('post', `/obras/${o}/importacao/confirmar`, 'admin', { token: conf.token, valores_nf: {} }), 200);
+  assert.equal(fim.gravado, true);
+  // Cadastro: horímetro, odômetro e "só litros" deduzidos das fichas; padrão estimado da própria ficha
+  const eqs = esperar(await api('get', `/obras/${o}/equipamentos`, 'admin'), 200);
+  const eq = (c) => eqs.find((e) => e.codigo === c);
+  assert.equal(eq('EH-01').medidor, 'HORIMETRO');
+  assert.equal(eq('EH-01').descricao, 'ESCAVADEIRA 320');
+  assert.equal(eq('CA-01').medidor, 'ODOMETRO');
+  assert.equal(eq('ON-01').medidor, 'NENHUM');
+  assert.ok(eq('SEM-FICHA'));
+  assert.ok(!eq('CB-99'));
+  // Saldos finais batem com a conta: tanque 1000+5000-2000-300-3000; comboio 500+2000-1800+3000(-600 que não cabia)-100-200
+  const s = Object.fromEntries((await db('v_saldo_reservatorio').where({ obra_id: o })).map((r) => [r.codigo, Number(r.saldo_l)]));
+  assert.deepEqual(s, { 'TQ-01': 700, 'CL-07': 2800 });
+});

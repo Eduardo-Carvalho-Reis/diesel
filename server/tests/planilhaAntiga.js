@@ -67,4 +67,41 @@ function planilhaExemplo({ extra = {} } = {}) {
   });
 }
 
-module.exports = { montarPlanilha, planilhaExemplo };
+/**
+ * Planilha no formato "MÉDIA DE ABASTECIMENTOS": aba Controle (dia a dia do tanque e do comboio),
+ * aba Equipamentos e uma ficha por máquina. Datas como número do Excel (46296 = 01/10/2026).
+ * O comboio recebe mais do que cabe no dia 02 (como na planilha real): vira correção explícita.
+ */
+function planilhaMedia() {
+  const ficha = (titulo, leituras) => ({
+    5: [null, 'Equipamento', titulo, null, null, 'Gasto médio'],
+    7: [null, 'Horímetro inicial', leituras[0]?.[1] ?? 0, 'Horímetro final', 0, 'Motorista'],
+    8: [null, null, null, null, null, 'ZÉ'],
+    11: [null, 'Data', 'Horímetro inicial', 'Horímetro final', 'Quantidade', 'Média'],
+    ...Object.fromEntries(leituras.map((x, i) => [12 + i, [null, ...x]])),
+  });
+  return montarPlanilha({
+    Controle: {
+      1: [null, null, null, 'CONTROLE DE COMBUSTÍVEL - TANQUE', null, null, null, null, null, null, 'CONTROLE DE COMBUSTÍVEL - COMBOIO - CL-07'],
+      3: [null, 'Obra:', 'Obra Média'],
+      5: [null, 'Mês:', 46296, 'Saldo inicial:', 1000],
+      9: [null, 'Data', 'Marcador inicial', 'Entrada no tanque', 'Saída para o comboio', 'Total abastecido', 'Marcador final', null, 'Data', 'Marcador inicial', 'Entrada no comboio', 'Total abastecido', 'Marcador final'],
+      10: [null, 46296, 0, 5000, 2000, 300, 0, null, 46296, 0, 2500, 1800],
+      11: [null, 46297, 0, 0, 3000, 0, 0, null, 46297, 0, 3000, 100],
+      12: [null, 46298, 0, 0, 0, 0, 0, null, 46298, 0, 0, 200],
+      14: [null, 'Totais:'],
+    },
+    Equipamentos: {
+      2: [null, 'Equipamento', null, null, 'Capacidade do tanque:', 10000, 'Litros'],
+      3: [null, 'Prefixo', 'Modelo', null, 'Saldo atual no tanque:', 0],
+      4: [null, 'EH-01', 'ESCAVADEIRA 320', null, 'Capacidade do comboio CL-07:', 3000, 'Litros'],
+      5: [null, 'CA-01', 'HILUX'],
+    },
+    'EH-01': ficha('EH-01 - ESCAVADEIRA', [[46296, 100, 110, 150, 15], [46297, 110, 118, 100, 12.5], [46298, 118, 130, 200, 16]]),
+    'CA-01': ficha('CA-01 - HILUX', [[46296, 50000, 50400, 40, 0]]),
+    'ON-01': ficha('ON-01 - ÔNIBUS', [[46296, 0, 1, 60, 60]]),
+    'CB-99': ficha('CB-99 - VAZIO', []),
+  });
+}
+
+module.exports = { montarPlanilha, planilhaExemplo, planilhaMedia };

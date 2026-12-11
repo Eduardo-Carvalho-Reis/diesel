@@ -57,8 +57,14 @@ export function Importar() {
     <>
       <Cabecalho titulo="Importar planilha antiga" sub={`${obra.codigo} — ${obra.nome}`} />
       <div className="cartao">
-        <p>Envie a planilha <strong>Controle_Diesel_Obra.xlsx</strong> que esta obra usava. Cada obra importa a sua própria planilha:
-          os equipamentos e fornecedores criados ficam só nesta obra.</p>
+        <p>Envie a planilha que esta obra usava. Cada obra importa a sua própria planilha:
+          os equipamentos e fornecedores criados ficam só nesta obra. O sistema reconhece sozinho dois formatos:</p>
+        <ul>
+          <li><strong>Controle_Diesel_Obra.xlsx</strong> (abas Cadastro e Lançamentos);</li>
+          <li><strong>MÉDIA DE ABASTECIMENTOS</strong> (aba Controle do tanque e do comboio, aba Equipamentos e uma ficha por máquina). Ele separa só o que interessa (datas, litros, horímetros) e ignora médias e totais.
+            Como essa planilha não tem hora, os lançamentos de cada dia entram numa ordem que respeita a capacidade; o que for impossível
+            (passar da capacidade, saldo negativo) entra como <strong>correção</strong>, com o motivo, para a diferença ficar visível.</li>
+        </ul>
         <ul className="sub">
           <li>A importação só é aceita numa obra ainda sem lançamentos no sistema.</li>
           <li>Primeiro o sistema <strong>confere</strong> a planilha linha por linha, com as mesmas regras de um lançamento normal. Nada é gravado nessa etapa.</li>
@@ -84,7 +90,7 @@ export function Importar() {
           <div className="grade g2" style={{ alignItems: 'start' }}>
             <div className="cartao">
               <h3>O que será gravado</h3>
-              <p className="sub">{conf.periodo ? `De ${data(conf.periodo.de)} a ${data(conf.periodo.ate)}` : 'Sem datas'}{conf.parametros.nome_obra ? ` · planilha da obra "${conf.parametros.nome_obra}"` : ''}</p>
+              <p className="sub">{conf.periodo ? `De ${data(conf.periodo.de)} a ${data(conf.periodo.ate)}` : 'Sem datas'}{conf.parametros.nome_obra ? ` · planilha da obra "${conf.parametros.nome_obra}"` : ''}{conf.parametros.formato === 'MEDIA' ? ' · formato MÉDIA DE ABASTECIMENTOS' : ''}</p>
               <table><tbody>
                 {Object.entries(conf.linhas).map(([t, n]) => <tr key={t}><td>{NOMES[t]}</td><td className="num">{numero(n, 0)}</td></tr>)}
               </tbody></table>

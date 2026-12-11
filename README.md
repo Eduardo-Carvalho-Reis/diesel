@@ -8,7 +8,7 @@ construído a partir das regras da planilha `Controle_Diesel_Obra.xlsx`.
 | Fase | Conteúdo | Status |
 |---|---|---|
 | 1 | Modelo de dados, migrations, telas e rotas | **concluída** (testada no MySQL 8) |
-| 2 | API com todas as regras de negócio + testes | **concluída** (26 grupos de teste passando) |
+| 2 | API com todas as regras de negócio + testes | **concluída** (27 grupos de teste passando) |
 | 3 | Telas do almoxarifado | **concluída** (testada no navegador) |
 | 4 | Celular do comboio (PWA offline, fotos, QR code) | **concluída** (testada no navegador, inclusive sem servidor) |
 | 5 | Painel, relatórios, exportação Excel/PDF, custos, agregados e terceiros | **concluída** (testada no navegador e no Excel) |

@@ -157,7 +157,7 @@ Em saldo inicial, medição e réguas de recebimento, `volume_medido_l` passa a 
 
 | Rota | O que faz |
 |---|---|
-| `POST /obras/:obraId/importacao/analisar` | corpo = o arquivo .xlsx (`Content-Type` do Excel). Confere tudo simulando a gravação e desfaz. Devolve `token`, `periodo`, `linhas` por tipo, `criados` (reservatórios, equipamentos, fornecedores, motivos), `nfs` (fornecedor, número, litros), `problemas` e `alertas` com aba e linha |
+| `POST /obras/:obraId/importacao/analisar` | corpo = o arquivo .xlsx (`Content-Type` do Excel): planilha padrão ou MÉDIA DE ABASTECIMENTOS (reconhecida sozinha; `parametros.formato` = `MEDIA`). Confere tudo simulando a gravação e desfaz. Devolve `token`, `periodo`, `linhas` por tipo, `criados` (reservatórios, equipamentos, fornecedores, motivos), `nfs` (fornecedor, número, litros), `problemas` e `alertas` com aba e linha |
 | `POST /obras/:obraId/importacao/confirmar` | `{ token, valores_nf: { chave: valor_total } }`. Grava tudo numa transação; com qualquer problema nada é gravado (`gravado: false`) |
 
 Só o gestor da obra (ou admin). A obra precisa estar sem lançamentos. Os lançamentos ficam com `origem_registro = IMPORTACAO` e a observação diz a linha da planilha.
