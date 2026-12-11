@@ -5,7 +5,7 @@
 #   - fotos: espelho da pasta de fotos (as fotos nunca mudam nem são apagadas no sistema);
 #   - confere se o arquivo do banco está íntegro; se falhar, o serviço fica "failed"
 #     (ver com: systemctl status backup-diesel).
-#   - opcional: envia para fora do VPS (DESTINO_REMOTO em /etc/controle-diesel/backup.env).
+#   - opcional: envia para fora do VPS, CRIPTOGRAFADO (DESTINO_REMOTO em /etc/controle-diesel/backup.env).
 # Rodar na mão a qualquer momento: sudo backup-diesel
 # =============================================================================
 set -euo pipefail
@@ -18,6 +18,8 @@ BANCO=controle_diesel
 DIAS_GUARDAR=30
 DESTINO_REMOTO=""
 [[ -f "$CONF/backup.env" ]] && . "$CONF/backup.env"
+# SEM_REMOTO=1: só backup local (usado pela restauração, para não enviar um banco vazio à nuvem)
+[[ "${SEM_REMOTO:-0}" == 1 ]] && DESTINO_REMOTO=""
 
 mkdir -p "$DESTINO/fotos"
 QUANDO="$(date +%Y-%m-%d_%H%M)"
@@ -42,9 +44,35 @@ echo "Fotos OK: $(find "$DESTINO/fotos" -type f | wc -l) arquivo(s)"
 find "$DESTINO" -maxdepth 1 -name 'banco-*.sql.gz' -mtime +"$DIAS_GUARDAR" -print -delete
 
 if [[ -n "$DESTINO_REMOTO" ]]; then
+  # Tudo que sai do VPS vai CRIPTOGRAFADO (age): o provedor da nuvem só vê arquivos ilegíveis.
+  # Só quem tem a chave ($CONF/backup-chave.txt) consegue abrir.
+  CHAVE="$CONF/backup-chave.txt"
+  [[ -s "$CHAVE" ]] || { echo "ERRO: chave de criptografia $CHAVE não existe; nada foi enviado"; exit 1; }
+  DEST_PUB="$(age-keygen -y "$CHAVE")"
+  CIFRADOS="$DESTINO/cifrado"
+  mkdir -p "$CIFRADOS/banco" "$CIFRADOS/fotos"
+
+  echo "Criptografando o banco..."
+  age -r "$DEST_PUB" -o "$CIFRADOS/banco/$(basename "$ARQ").age" "$ARQ"
+  # Conferência: abre de novo com a chave e compara com o original
+  cmp -s <(age -d -i "$CHAVE" "$CIFRADOS/banco/$(basename "$ARQ").age") "$ARQ" || { echo "ERRO: conferência da criptografia falhou"; exit 1; }
+
+  echo "Criptografando fotos novas..."
+  novas=0
+  while IFS= read -r -d '' f; do
+    rel="${f#"$DESTINO/fotos/"}"
+    alvo="$CIFRADOS/fotos/$rel.age"
+    [[ -f "$alvo" ]] && continue          # as fotos nunca mudam: cifra cada uma uma vez só
+    mkdir -p "$(dirname "$alvo")"
+    age -r "$DEST_PUB" -o "$alvo.parcial" "$f" && mv "$alvo.parcial" "$alvo"
+    novas=$((novas + 1))
+  done < <(find "$DESTINO/fotos" -type f -print0)
+  echo "Fotos novas criptografadas: $novas"
+
   echo "Cópia fora do VPS -> $DESTINO_REMOTO"
-  rclone copy "$ARQ" "$DESTINO_REMOTO/banco/"
-  rclone copy "$DESTINO/fotos" "$DESTINO_REMOTO/fotos/"
+  rclone copy "$CIFRADOS/banco" "$DESTINO_REMOTO/banco/"
+  rclone copy "$CIFRADOS/fotos" "$DESTINO_REMOTO/fotos/"
   rclone delete "$DESTINO_REMOTO/banco/" --min-age "${DIAS_GUARDAR}d" || true
+  find "$CIFRADOS/banco" -name '*.age' -mtime +"$DIAS_GUARDAR" -delete
 fi
 echo "Backup concluído em $(date '+%d/%m/%Y %H:%M')."

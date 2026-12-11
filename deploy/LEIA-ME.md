@@ -55,6 +55,15 @@ systemctl list-timers backup-diesel.timer   # ver quando roda o próximo
 sudo restaurar-backup-diesel /var/backups/controle-diesel/banco-AAAA-MM-DD_0230.sql.gz
 ```
 
+**Criptografia da cópia fora do VPS.** Tudo que vai para a nuvem (banco e fotos) sai **criptografado**:
+o provedor (Google, Microsoft etc.) só vê arquivos ilegíveis. A instalação gera uma **chave** e mostra na tela.
+**Guarde uma cópia da chave fora do VPS** (gerenciador de senhas ou pendrive guardado): se o VPS for perdido,
+sem essa chave ninguém consegue abrir o backup da nuvem, nem você. Para ver a chave de novo:
+`sudo cat /etc/controle-diesel/backup-chave.txt`
+
+Para recuperar tudo num VPS novo: instale o sistema, cole a sua chave em `/etc/controle-diesel/backup-chave.txt`,
+configure o rclone e o `DESTINO_REMOTO` como antes e rode `sudo restaurar-backup-diesel remoto`.
+
 **Importante: cópia fora do VPS.** O backup local não protege se o VPS for perdido. Escolha uma:
 - ligue os **snapshots/backup automático do provedor** do VPS (geralmente uma opção no painel); e/ou
 - envie para a nuvem com o rclone: `sudo apt install rclone`, `sudo rclone config` (crie um destino,

@@ -37,7 +37,7 @@ segredo() { openssl rand -base64 48 | tr -dc 'A-Za-z0-9' | head -c "$1"; }
 passo "1/9 Pacotes do sistema"
 export DEBIAN_FRONTEND=noninteractive
 apt-get update -q
-apt-get install -y -q curl ca-certificates gnupg ufw rsync gzip openssl debian-keyring debian-archive-keyring apt-transport-https mysql-server
+apt-get install -y -q curl ca-certificates gnupg ufw rsync gzip openssl age debian-keyring debian-archive-keyring apt-transport-https mysql-server
 if ! command -v node >/dev/null || [[ "$(node -v | cut -d. -f1 | tr -d v)" -lt 20 ]]; then
   curl -fsSL https://deb.nodesource.com/setup_20.x | bash -
   apt-get install -y -q nodejs
@@ -159,6 +159,13 @@ passo "9/9 Backup diário às 02:30"
 install -m 644 "$APP/deploy/backup-diesel.service" /etc/systemd/system/backup-diesel.service
 install -m 644 "$APP/deploy/backup-diesel.timer" /etc/systemd/system/backup-diesel.timer
 [[ -f "$CONF/backup.env" ]] || install -m 600 "$APP/deploy/backup.env.exemplo" "$CONF/backup.env"
+# Chave da criptografia do backup que sai do VPS (gerada uma vez; nunca é trocada sozinha)
+NOVA_CHAVE=0
+if [[ ! -f "$CONF/backup-chave.txt" ]]; then
+  (umask 077 && age-keygen -o "$CONF/backup-chave.txt" 2>/dev/null)
+  NOVA_CHAVE=1
+fi
+chmod 600 "$CONF/backup-chave.txt"
 systemctl daemon-reload
 systemctl enable --now backup-diesel.timer
 /usr/local/sbin/backup-diesel   # primeiro backup agora, para conferir que funciona
@@ -170,3 +177,13 @@ echo "   cd $APP/server && sudo bash -c 'set -a; . $CONF/app.env; . $CONF/migra.
 echo " Depois abra https://$DOMINIO e entre com o login admin."
 echo " Backups ficam em $BACKUP (ver: ls -lh $BACKUP)."
 echo "============================================================================"
+if [[ "$NOVA_CHAVE" == 1 ]]; then
+  echo
+  echo " IMPORTANTE: CHAVE DO BACKUP CRIPTOGRAFADO. Guarde uma cópia FORA do VPS"
+  echo " (gerenciador de senhas, pendrive guardado). Sem ela, a cópia do backup"
+  echo " na nuvem NÃO pode ser aberta por ninguém, nem por você. Para ver de novo:"
+  echo "   sudo cat $CONF/backup-chave.txt"
+  echo
+  cat "$CONF/backup-chave.txt"
+  echo "============================================================================"
+fi
