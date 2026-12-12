@@ -3,6 +3,10 @@ import { patch, post } from '../api';
 import { Campo, Carregando, ErroMsg, useCarregar, useEnvio } from './comum';
 import { lerNumero } from '../formato';
 
+// Busca sem acento, sem maiúscula e sem traço/espaço: "cb21" acha "CB-21"
+const simples = (v) => String(v ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const compacto = (v) => simples(v).replace(/[^a-z0-9]/g, '');
+
 /**
  * Editor genérico de cadastro: lista + formulário de inclusão/alteração + ativar/desativar.
  * campos: [{ k, rotulo, tipo: 'texto'|'textoLongo'|'numero'|'select'|'bool', opcoes: [[valor, rotulo]], obrigatorio, soNovo, dica, largura }]
@@ -10,6 +14,8 @@ import { lerNumero } from '../formato';
  */
 export function EditorCadastro({ titulo, rotaLista, rotaNovo, rotaAlterar, campos, colunas, podeEditar, transformar, aviso, acoesExtras, previa, aoSalvar, versao = 0 }) {
   const lista = useCarregar(rotaLista, [versao]);
+  const [busca, setBusca] = useState('');
+  const [situacao, setSituacao] = useState('ATIVOS');
   const [editando, setEditando] = useState(null); // null = fechado, {} = novo, linha = alterar
   const [valores, setValores] = useState({});
   const [erros, setErros] = useState({});
@@ -66,6 +72,15 @@ export function EditorCadastro({ titulo, rotaLista, rotaNovo, rotaAlterar, campo
     if (r) { lista.recarregar(); if (aoSalvar) aoSalvar(r, false); }
   };
 
+  const termo = simples(busca.trim()); const termoC = compacto(busca);
+  const filtrados = (lista.dados || []).filter((l) => {
+    if (situacao === 'ATIVOS' && !l.ativo) return false;
+    if (situacao === 'INATIVOS' && l.ativo) return false;
+    if (!termo) return true;
+    const textos = colunas.map((c) => l[c.k]).filter((v) => v !== null && v !== undefined && typeof v !== 'object');
+    return textos.some((v) => simples(v).includes(termo) || (termoC && compacto(v).includes(termoC)));
+  });
+
   return (
     <div>
       <div className="entre" style={{ marginBottom: 12 }}>
@@ -113,12 +128,22 @@ export function EditorCadastro({ titulo, rotaLista, rotaNovo, rotaAlterar, campo
         </form>
       )}
       {lista.carregando && !lista.dados ? <Carregando /> : lista.erro ? <ErroMsg erro={lista.erro} /> : (
+        <>
+        <div className="filtros busca-cadastro">
+          <input type="search" placeholder="Buscar (ex.: CB-21)" value={busca} onChange={(e) => setBusca(e.target.value)} aria-label={`Buscar em ${titulo}`} />
+          <select value={situacao} onChange={(e) => setSituacao(e.target.value)} aria-label="Situação">
+            <option value="ATIVOS">Só ativos</option>
+            <option value="INATIVOS">Só inativos</option>
+            <option value="TODOS">Todos</option>
+          </select>
+          <span className="sub">{filtrados.length} de {lista.dados.length}</span>
+        </div>
         <div className="cartao" style={{ padding: 0 }}>
           <div className="tabela-envolve">
             <table>
               <thead><tr>{colunas.map((c) => <th key={c.k} className={c.num ? 'num' : ''}>{c.rotulo}</th>)}<th>Situação</th>{podeEditar && <th />}</tr></thead>
               <tbody>
-                {lista.dados.map((l) => (
+                {filtrados.map((l) => (
                   <tr key={l.id} style={l.ativo ? undefined : { color: '#9aa3b2' }}>
                     {colunas.map((c) => <td key={c.k} className={c.num ? 'num' : ''}>{c.fmt ? c.fmt(l[c.k], l) : l[c.k] ?? '—'}</td>)}
                     <td>{l.ativo ? <span className="selo ok">Ativo</span> : <span className="selo neutro">Inativo</span>}</td>
@@ -131,11 +156,12 @@ export function EditorCadastro({ titulo, rotaLista, rotaNovo, rotaAlterar, campo
                     )}
                   </tr>
                 ))}
-                {lista.dados.length === 0 && <tr><td colSpan={colunas.length + 2} className="vazio">Nenhum registro.</td></tr>}
+                {filtrados.length === 0 && <tr><td colSpan={colunas.length + 2} className="vazio">{lista.dados.length === 0 ? 'Nenhum registro.' : 'Nenhum registro com essa busca.'}</td></tr>}
               </tbody>
             </table>
           </div>
         </div>
+        </>
       )}
     </div>
   );
