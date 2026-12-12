@@ -17,6 +17,7 @@ const { cent, fmtL } = require('../utils/num');
 
 const arqueamento = require('../utils/arqueamento');
 const alertas = require('../services/alertas');
+const nomesAuditoria = require('../services/nomesAuditoria');
 
 const router = express.Router();
 const ativo = z.boolean().optional();
@@ -262,7 +263,7 @@ router.get('/auditoria', validar(z.object({
     })
     .orderBy('a.id', 'desc').limit(200).offset((f.pagina - 1) * 200)
     .select('a.*', 'u.nome as usuario');
-  res.json(itens);
+  res.json(await nomesAuditoria.nomear(itens));
 });
 
 module.exports = router;
