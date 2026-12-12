@@ -34,6 +34,7 @@ export function Layout() {
           <strong>{obra.codigo}</strong> — {obra.nome}
           {usuario.obras.length > 1 || usuario.admin ? <div><button onClick={() => escolherObra(null)}>Trocar obra</button></div> : null}
         </div>
+        <a className="botao-comboio" href="/celular/" target="_blank" rel="noopener">⛽ Abrir app do comboio</a>
         <nav className="menu">
           {itens.map((i) => (
             <NavLink key={i.para} to={i.para} end={i.fim} className={({ isActive }) => (isActive ? 'ativo' : '')}>
@@ -45,7 +46,6 @@ export function Layout() {
         <div className="usuario">
           {usuario.nome}
           <small>{NOME_PERFIL[perfil]}</small>
-          <a href="/celular/" style={{ display: 'block', color: 'var(--ambar)', fontSize: 12, marginTop: 6 }}>Abrir app do comboio</a>
           <button onClick={sair}>Sair</button>
         </div>
       </aside>
