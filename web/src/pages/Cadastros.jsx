@@ -17,7 +17,7 @@ export function Cadastros() {
   const abas = [
     {
       id: 'equipamentos', nome: 'Equipamentos', render: () => (
-        <EditorCadastro titulo="Equipamentos" aviso={<p className="sub"><Link to="/etiquetas">Imprimir etiquetas QR</Link> para o operador do comboio escolher a máquina pela câmera.</p>} rotaLista={`/obras/${obra.id}/equipamentos?todos=1`} rotaNovo={`/obras/${obra.id}/equipamentos`} rotaAlterar={(id) => `/equipamentos/${id}`} podeEditar={pode.cadastros}
+        <EditorCadastro titulo="Equipamentos" buscaExemplo="CB-21" aviso={<p className="sub"><Link to="/etiquetas">Imprimir etiquetas QR</Link> para o operador do comboio escolher a máquina pela câmera.</p>} rotaLista={`/obras/${obra.id}/equipamentos?todos=1`} rotaNovo={`/obras/${obra.id}/equipamentos`} rotaAlterar={(id) => `/equipamentos/${id}`} podeEditar={pode.cadastros}
           campos={[
             { k: 'codigo', rotulo: 'Código', tipo: 'texto', obrigatorio: true, dica: 'ex.: ESC-02' },
             { k: 'descricao', rotulo: 'Descrição', tipo: 'texto', obrigatorio: true },

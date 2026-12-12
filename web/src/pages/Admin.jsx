@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { put } from '../api';
 import { useSessao } from '../sessao';
 import { Cabecalho, Carregando, ErroMsg, useCarregar, useEnvio } from '../components/comum';
@@ -41,8 +41,9 @@ export function Usuarios() {
   return (
     <>
       <Cabecalho titulo="Usuários" sub="Cada pessoa tem o próprio login. O perfil é definido por obra: gestor, almoxarife ou operador." />
-      {perfisDe && obras.dados && <EditarPerfis usuario={perfisDe} obras={obras.dados} aoFechar={(mudou) => { setPerfisDe(null); if (mudou) setVersao((x) => x + 1); }} />}
-      <EditorCadastro titulo="Pessoas" rotaLista="/usuarios" rotaNovo="/usuarios" rotaAlterar={(id) => `/usuarios/${id}`} podeEditar versao={versao}
+      <div className="msg info" style={{ marginBottom: 14 }}>Para colocar uma pessoa numa obra ou <strong>trocar de obra</strong>, clique em <strong>Obras e perfis</strong> na linha dela (ou na coluna Acesso) e escolha o perfil em cada obra. Administradores já veem todas as obras.</div>
+      {perfisDe && obras.dados && <EditarPerfis key={perfisDe.id} usuario={perfisDe} obras={obras.dados} aoFechar={(mudou) => { setPerfisDe(null); if (mudou) setVersao((x) => x + 1); }} />}
+      <EditorCadastro titulo="Pessoas" buscaExemplo="almox" rotaLista="/usuarios" rotaNovo="/usuarios" rotaAlterar={(id) => `/usuarios/${id}`} podeEditar versao={versao}
         campos={[
           { k: 'nome', rotulo: 'Nome', tipo: 'texto', obrigatorio: true },
           { k: 'login', rotulo: 'Login', tipo: 'texto', obrigatorio: true, dica: 'Minúsculas, números, ponto ou hífen' },
@@ -52,8 +53,9 @@ export function Usuarios() {
         ]}
         colunas={[
           { k: 'nome', rotulo: 'Nome' }, { k: 'login', rotulo: 'Login' },
-          { k: 'admin', rotulo: 'Acesso', fmt: (v, l) => (v ? 'Administrador (todas as obras)' : l.obras.length ? l.obras.map((o) => `${nomeObra(o.obra_id)}: ${NOME_PERFIL[o.perfil]}`).join(' · ') : <span className="selo aviso">Sem obra</span>) },
+          { k: 'admin', rotulo: 'Acesso', fmt: (v, l) => (v ? 'Administrador (todas as obras)' : <button className="link" style={{ textAlign: 'left' }} title="Mudar obras e perfis" onClick={() => setPerfisDe(l)}>{l.obras.length ? l.obras.map((o) => `${nomeObra(o.obra_id)}: ${NOME_PERFIL[o.perfil]}`).join(' · ') : <span className="selo aviso">Sem obra — definir</span>}</button>) },
         ]}
+        aoSalvar={(r, novo) => { if (novo && !r.admin) setPerfisDe({ ...r, obras: [], recemCriado: true }); }}
         acoesExtras={(l) => (l.admin ? null : <button className="link" onClick={() => setPerfisDe(l)}>Obras e perfis</button>)} />
     </>
   );
@@ -62,13 +64,17 @@ export function Usuarios() {
 function EditarPerfis({ usuario, obras, aoFechar }) {
   const [perfis, setPerfis] = useState(() => Object.fromEntries(usuario.obras.map((o) => [o.obra_id, o.perfil])));
   const envio = useEnvio();
+  const caixa = useRef(null);
+  useEffect(() => { caixa.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, []);
   const salvar = async () => {
     const corpo = Object.entries(perfis).filter(([, p]) => p).map(([obra_id, perfil]) => ({ obra_id: Number(obra_id), perfil }));
     if (await envio.enviar(() => put(`/usuarios/${usuario.id}/obras`, corpo))) aoFechar(true);
   };
   return (
-    <div className="cartao" style={{ background: '#fbfcfe' }}>
+    <div className="cartao" ref={caixa} style={{ background: '#fbfcfe', boxShadow: 'inset 3px 0 0 var(--ambar)' }}>
       <h3>Obras e perfis de {usuario.nome}</h3>
+      {usuario.recemCriado && <div className="msg ok">Usuário criado. Agora escolha em qual obra ele vai trabalhar e com qual perfil.</div>}
+      <p className="sub">Escolha o perfil em cada obra. Para <strong>trocar de obra</strong>: deixe "Sem acesso" na obra antiga e escolha o perfil na nova. Uma pessoa pode ter acesso a várias obras.</p>
       <ErroMsg erro={envio.erro} />
       <table style={{ maxWidth: 560, marginBottom: 12 }}>
         <tbody>

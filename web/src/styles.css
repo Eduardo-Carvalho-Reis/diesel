@@ -117,6 +117,7 @@ tr.riscado td { color: #9aa3b2; text-decoration: line-through; }
 .msg.erro { background: var(--alerta-fundo); border-color: #f3c3be; color: #7a1a12; }
 .msg.ok { background: var(--ok-fundo); border-color: #b6e0c3; color: #14532d; }
 .msg.aviso { background: var(--aviso-fundo); border-color: #f1d68f; color: #5c3d00; }
+.msg.info { background: #eef4fb; border-color: #c6d8ee; color: #1f3a5f; }
 .msg ul { margin: 6px 0 0; padding-left: 18px; }
 
 /* ---------- reservatórios ---------- */

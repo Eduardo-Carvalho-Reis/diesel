@@ -12,7 +12,7 @@ const compacto = (v) => simples(v).replace(/[^a-z0-9]/g, '');
  * campos: [{ k, rotulo, tipo: 'texto'|'textoLongo'|'numero'|'select'|'bool', opcoes: [[valor, rotulo]], obrigatorio, soNovo, dica, largura }]
  * colunas: [{ k, rotulo, fmt?(valor, linha), num? }]
  */
-export function EditorCadastro({ titulo, rotaLista, rotaNovo, rotaAlterar, campos, colunas, podeEditar, transformar, aviso, acoesExtras, previa, aoSalvar, versao = 0 }) {
+export function EditorCadastro({ titulo, rotaLista, rotaNovo, rotaAlterar, campos, colunas, podeEditar, transformar, aviso, acoesExtras, previa, aoSalvar, versao = 0, buscaExemplo = '' }) {
   const lista = useCarregar(rotaLista, [versao]);
   const [busca, setBusca] = useState('');
   const [situacao, setSituacao] = useState('ATIVOS');
@@ -130,7 +130,7 @@ export function EditorCadastro({ titulo, rotaLista, rotaNovo, rotaAlterar, campo
       {lista.carregando && !lista.dados ? <Carregando /> : lista.erro ? <ErroMsg erro={lista.erro} /> : (
         <>
         <div className="filtros busca-cadastro">
-          <input type="search" placeholder="Buscar (ex.: CB-21)" value={busca} onChange={(e) => setBusca(e.target.value)} aria-label={`Buscar em ${titulo}`} />
+          <input type="search" placeholder={buscaExemplo ? `Buscar (ex.: ${buscaExemplo})` : 'Buscar'} value={busca} onChange={(e) => setBusca(e.target.value)} aria-label={`Buscar em ${titulo}`} />
           <select value={situacao} onChange={(e) => setSituacao(e.target.value)} aria-label="Situação">
             <option value="ATIVOS">Só ativos</option>
             <option value="INATIVOS">Só inativos</option>
