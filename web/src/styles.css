@@ -265,3 +265,13 @@ table.relatorio tr.destaque td { background: var(--alerta-fundo); }
     --borda: #dde2ea; --texto: #1d2433; --texto-2: #5b6474; --destaque-texto: #0b4f7c; --link: #0e6aa3; color-scheme: light;
   }
 }
+
+/* Cabeçalho com o logo da empresa em toda página impressa / PDF */
+.cabecalho-impressao { display: none; }
+@media print {
+  .cabecalho-impressao { display: flex; align-items: center; gap: 14px; padding: 0 0 8px; margin: 0 0 12px; border-bottom: 2px solid #1183c5; color: #1d2433; }
+  .cabecalho-impressao img { height: 34px; width: auto; }
+  .cabecalho-impressao strong { display: block; font-size: 15px; color: #0b4f7c; }
+  .cabecalho-impressao span { font-size: 11px; color: #5b6474; }
+  .pagina-etiquetas .cabecalho-impressao, body:has(.etiquetas) .cabecalho-impressao { display: none; }
+}

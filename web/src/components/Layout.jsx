@@ -53,6 +53,10 @@ export function Layout() {
         </div>
       </aside>
       <main className="conteudo">
+        <div className="cabecalho-impressao">
+          <img src={MARCA.logoEmpresa} alt={MARCA.empresa} />
+          <div><strong>{MARCA.sistema}</strong><span>{MARCA.empresa} · {obra.codigo} — {obra.nome}</span></div>
+        </div>
         <Outlet context={{ recarregarPendentes: pendentes.recarregar }} />
       </main>
     </div>
