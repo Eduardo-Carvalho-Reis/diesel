@@ -1,6 +1,6 @@
 /* App do comboio: tela de celular, botões grandes para usar com luva e sol forte. */
 :root {
-  --marinho: #1f3864; --marinho-2: #2b4a7e; --ambar: #f2b544; --fundo: #f4f6f9; --borda: #d5dbe5;
+  --marinho: #0b4f7c; --marinho-2: #0e6aa3; --ambar: #f2b544; --fundo: #f4f6f9; --borda: #d5dbe5;
   --texto: #1d2433; --texto-2: #5b6474; --ok: #1e7a3e; --ok-fundo: #e3f4e8; --erro: #b42318; --erro-fundo: #fdecea;
   --pend: #8a5a00; --pend-fundo: #fff4d6;
   font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; font-size: 17px; color: var(--texto); background: var(--fundo);
@@ -76,3 +76,4 @@ button.pequeno.perigo { background: var(--erro); }
 .rodape { display: flex; justify-content: space-between; margin-top: 20px; }
 .linha-check { display: flex; align-items: center; gap: 10px; font-size: 16px; padding: 6px 0; }
 .linha-check input { width: 22px; height: 22px; }
+.logo-empresa-cel { display: block; width: 70%; max-width: 260px; margin: 30px auto 0; }

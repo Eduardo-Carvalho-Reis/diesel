@@ -20,7 +20,8 @@ export function Login() {
   return (
     <div className="tela-login">
       <form className="caixa-login" onSubmit={enviar}>
-        <div className="marca"><img src={MARCA.logo} alt="" /><span>{MARCA.sistema}{MARCA.empresa && <small className="marca-empresa">{MARCA.empresa}</small>}</span></div>
+        {MARCA.logoEmpresa && <div className="logo-empresa"><img src={MARCA.logoEmpresa} alt={MARCA.empresa} /></div>}
+        <div className="marca"><img src={MARCA.icone} alt="" /><span>{MARCA.sistema}</span></div>
         <ErroMsg erro={erro} />
         <Campo rotulo="Login">
           <input value={login} onChange={(e) => setLogin(e.target.value)} autoComplete="username" autoFocus required />
@@ -41,7 +42,8 @@ export function EscolherObra() {
   return (
     <div className="tela-login">
       <div className="caixa-login" style={{ maxWidth: 460 }}>
-        <div className="marca"><img src={MARCA.logo} alt="" /><span>{MARCA.sistema}{MARCA.empresa && <small className="marca-empresa">{MARCA.empresa}</small>}</span></div>
+        {MARCA.logoEmpresa && <div className="logo-empresa"><img src={MARCA.logoEmpresa} alt={MARCA.empresa} /></div>}
+        <div className="marca"><img src={MARCA.icone} alt="" /><span>{MARCA.sistema}</span></div>
         <h2>Olá, {usuario.nome.split(' ')[0]}. Escolha a obra:</h2>
         {usuario.obras.length === 0 && (
           <div className="msg aviso">Você ainda não tem acesso a nenhuma obra. Peça ao administrador para liberar.</div>

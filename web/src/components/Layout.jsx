@@ -30,7 +30,8 @@ export function Layout() {
   return (
     <div className="app">
       <aside className="lateral">
-        <div className="marca"><img src={MARCA.logo} alt="" /><span>{MARCA.sistema}{MARCA.empresa && <small className="marca-empresa">{MARCA.empresa}</small>}</span></div>
+        {MARCA.logoEmpresa && <div className="logo-empresa"><img src={MARCA.logoEmpresa} alt={MARCA.empresa} /></div>}
+        <div className="marca"><img src={MARCA.icone} alt="" /><span>{MARCA.sistema}</span></div>
         <div className="obra-atual">
           <small>Obra</small>
           <strong>{obra.codigo}</strong> — {obra.nome}

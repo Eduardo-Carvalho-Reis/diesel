@@ -73,6 +73,7 @@ function Login({ entrar }) {
   };
   return (
     <form className="tela login" onSubmit={enviar}>
+      <img className="logo-empresa-cel" src="/logo-empresa.png" alt="Construtora Gil Ferreira" />
       <div className="marca"><img src="/icone.svg" alt="" /> Comboio</div>
       {erro && <div className="aviso erro">{erro}</div>}
       <label>Login<input value={login} onChange={(e) => setLogin(e.target.value)} autoCapitalize="none" autoComplete="username" required /></label>

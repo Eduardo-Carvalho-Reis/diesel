@@ -1,9 +1,11 @@
 /**
  * Identidade visual da empresa: troque aqui o nome e o logo.
- * O logo fica em web/public/ (ex.: web/public/logo-empresa.png). As cores ficam em styles.css (--marinho e --ambar).
+ * Os arquivos ficam em web/public/. As cores ficam em styles.css (--marinho, --marinho-2 e --ambar).
  */
 export const MARCA = {
-  empresa: '',                    // ex.: 'Construtora ...' (vazio = não mostra)
+  empresa: 'Construtora Gil Ferreira',
+  logoEmpresa: '/logo-empresa.png', // logo GILFER (fica numa faixa branca, como no original)
   sistema: 'Controle de Diesel',
-  logo: '/icone.svg',
+  icone: '/icone.svg',
 };
+

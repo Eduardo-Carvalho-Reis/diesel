@@ -2,8 +2,9 @@
    Cores herdadas da planilha: azul-marinho (cabeçalho), âmbar (digitar), cinza (calculado),
    vermelho (alerta), verde (OK). */
 :root {
-  --marinho: #1f3864;
-  --marinho-2: #2b4a7e;
+  --marca: #1183c5;      /* azul do logo GILFER */
+  --marinho: #0b4f7c;    /* azul escuro da marca: menu e botões */
+  --marinho-2: #0e6aa3;
   --ambar: #f2b544;
   --ambar-claro: #fff6dc;
   --fundo: #f4f6f9;
@@ -17,7 +18,7 @@
   --alerta-fundo: #fdecea;
   --aviso: #8a5a00;
   --aviso-fundo: #fff4d6;
-  --info-fundo: #e8eef8;
+  --info-fundo: #e4f1fa;
   /* superfícies e textos (trocam no modo escuro) */
   --superficie: #ffffff;
   --superficie-2: #f7f9fc;
@@ -34,7 +35,7 @@
   --msg-erro-borda: #f3c3be; --msg-erro-texto: #7a1a12;
   --msg-ok-borda: #b6e0c3; --msg-ok-texto: #14532d;
   --msg-aviso-borda: #f1d68f; --msg-aviso-texto: #5c3d00;
-  --msg-info-fundo: #eef4fb; --msg-info-borda: #c6d8ee; --msg-info-texto: #1f3a5f;
+  --msg-info-fundo: #ebf5fc; --msg-info-borda: #bcdcf1; --msg-info-texto: #0b3f63;
   --sombra: rgba(0,0,0,.12);
   --grade-grafico: #e6eaf0; --eixo-grafico: #9aa6b8; --foco-grafico: #f1f4f9;
   color-scheme: light;
@@ -54,7 +55,7 @@
   --ok: #3fb96b; --ok-fundo: #10301d;
   --alerta: #d9483b; --alerta-fundo: #3a1714;
   --aviso: #f2c25b; --aviso-fundo: #33280c;
-  --info-fundo: #1d2c4a;
+  --info-fundo: #123049;
   --ambar-claro: #262214;
   --superficie: #172033;
   --superficie-2: #1d2840;
@@ -62,15 +63,15 @@
   --linha: #232e46;
   --borda-campo: #3a4866;
   --texto-apagado: #6b778d;
-  --destaque-texto: #b9cdf2;
-  --link: #8fb2ff;
-  --lateral-fundo: #0b1220;
+  --destaque-texto: #a9d6f2;
+  --link: #6cc0ef;
+  --lateral-fundo: #08192a;
   --lateral-texto: #cfd8e8;
   --perigo-hover: #b5342a;
   --msg-erro-borda: #6b2a24; --msg-erro-texto: #ffb4ab;
   --msg-ok-borda: #24583a; --msg-ok-texto: #a6e9bf;
   --msg-aviso-borda: #6b5419; --msg-aviso-texto: #f6d58a;
-  --msg-info-fundo: #17243d; --msg-info-borda: #2c4470; --msg-info-texto: #c4d6f5;
+  --msg-info-fundo: #0f2a40; --msg-info-borda: #1f4f73; --msg-info-texto: #bfe1f6;
   --sombra: rgba(0,0,0,.45);
   --grade-grafico: #263149; --eixo-grafico: #56627a; --foco-grafico: #1f2a42;
   color-scheme: dark;
@@ -89,7 +90,10 @@ h3 { font-size: 14px; margin: 0 0 8px; }
 .lateral { background: var(--lateral-fundo); color: #fff; display: flex; flex-direction: column; padding: 18px 12px; position: sticky; top: 0; height: 100vh; }
 .marca { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 15px; padding: 0 8px 16px; }
 .marca img { width: 28px; height: 28px; object-fit: contain; }
-.marca-empresa { display: block; font-size: 11px; font-weight: 500; opacity: .75; }
+.logo-empresa { background: #fff; border-radius: var(--raio); padding: 8px 10px; margin: 0 0 12px; display: flex; justify-content: center; }
+.logo-empresa img { width: 100%; max-width: 190px; height: auto; display: block; }
+.caixa-login .logo-empresa { padding: 0 0 6px; }
+.caixa-login .logo-empresa img { max-width: 230px; }
 .linha-usuario { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 .usuario .botao-tema { font-size: 12px; color: var(--lateral-texto); }
 .usuario button:hover { background: none; text-decoration: underline; }
@@ -186,7 +190,7 @@ tr.riscado td { color: var(--texto-apagado); text-decoration: line-through; }
 .res-mini { background: var(--info-fundo); border-radius: 6px; padding: 8px 10px; font-size: 13px; margin: -4px 0 12px; }
 
 /* ---------- login ---------- */
-.tela-login { min-height: 100vh; display: grid; place-items: center; background: linear-gradient(160deg, var(--marinho) 0%, #13264a 100%); padding: 20px; }
+.tela-login { min-height: 100vh; display: grid; place-items: center; background: linear-gradient(160deg, var(--marca) 0%, var(--marinho) 55%, #062f4b 100%); padding: 20px; }
 .caixa-login { background: var(--superficie); border-radius: 12px; padding: 32px; width: 100%; max-width: 380px; box-shadow: 0 20px 50px rgba(0,0,0,.25); }
 .caixa-login .marca { color: var(--destaque-texto); padding: 0 0 18px; font-size: 18px; }
 .lista-obras { display: grid; gap: 10px; }
@@ -258,6 +262,6 @@ table.relatorio tr.destaque td { background: var(--alerta-fundo); }
 @media print {
   :root[data-tema="escuro"] {
     --fundo: #fff; --cartao: #fff; --superficie: #fff; --superficie-2: #f7f9fc; --superficie-3: #eef1f5; --linha: #edf0f4;
-    --borda: #dde2ea; --texto: #1d2433; --texto-2: #5b6474; --destaque-texto: #1f3864; --link: #2b4a7e; color-scheme: light;
+    --borda: #dde2ea; --texto: #1d2433; --texto-2: #5b6474; --destaque-texto: #0b4f7c; --link: #0e6aa3; color-scheme: light;
   }
 }
