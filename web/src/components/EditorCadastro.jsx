@@ -89,14 +89,14 @@ export function EditorCadastro({ titulo, rotaLista, rotaNovo, rotaAlterar, campo
       </div>
       {aviso}
       {avisosSalvo && !editando && (
-        <div className="cartao" role="alert" style={{ borderLeft: '4px solid #d97706', background: '#fffbeb' }}>
+        <div className="cartao" role="alert" style={{ borderLeft: '4px solid #d97706', background: 'var(--aviso-fundo)' }}>
           <div className="entre"><strong>⚠ Salvo, mas confira o cadastro de {avisosSalvo.nome}:</strong><button type="button" className="link" onClick={() => setAvisosSalvo(null)}>fechar</button></div>
           <ul style={{ margin: '8px 0 0', paddingLeft: 20 }}>{avisosSalvo.avisos.map((a, i) => <li key={i}>{a}</li>)}</ul>
         </div>
       )}
       {!editando && <ErroMsg erro={envio.erro} />}
       {editando && (
-        <form className="cartao" style={{ background: '#fbfcfe' }} onSubmit={salvar}>
+        <form className="cartao" style={{ background: 'var(--superficie-2)' }} onSubmit={salvar}>
           <h3>{editando.id ? `Alterar ${editando.codigo || editando.nome || editando.descricao || ''}` : 'Incluir'}</h3>
           <ErroMsg erro={envio.erro} />
           <div className="grade g3" style={{ gap: '0 14px' }}>
@@ -144,7 +144,7 @@ export function EditorCadastro({ titulo, rotaLista, rotaNovo, rotaAlterar, campo
               <thead><tr>{colunas.map((c) => <th key={c.k} className={c.num ? 'num' : ''}>{c.rotulo}</th>)}<th>Situação</th>{podeEditar && <th />}</tr></thead>
               <tbody>
                 {filtrados.map((l) => (
-                  <tr key={l.id} style={l.ativo ? undefined : { color: '#9aa3b2' }}>
+                  <tr key={l.id} style={l.ativo ? undefined : { color: 'var(--texto-apagado)' }}>
                     {colunas.map((c) => <td key={c.k} className={c.num ? 'num' : ''}>{c.fmt ? c.fmt(l[c.k], l) : l[c.k] ?? '—'}</td>)}
                     <td>{l.ativo ? <span className="selo ok">Ativo</span> : <span className="selo neutro">Inativo</span>}</td>
                     {podeEditar && (

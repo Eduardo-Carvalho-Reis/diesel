@@ -2,6 +2,8 @@ import { NavLink, Outlet } from 'react-router-dom';
 import { useSessao } from '../sessao';
 import { useCarregar } from './comum';
 import { NOME_PERFIL } from '../formato';
+import { MARCA } from '../marca';
+import { BotaoTema } from '../tema';
 
 export function Layout() {
   const { usuario, obra, perfil, pode, sair, escolherObra } = useSessao();
@@ -28,7 +30,7 @@ export function Layout() {
   return (
     <div className="app">
       <aside className="lateral">
-        <div className="marca"><img src="/icone.svg" alt="" />Controle de Diesel</div>
+        <div className="marca"><img src={MARCA.logo} alt="" /><span>{MARCA.sistema}{MARCA.empresa && <small className="marca-empresa">{MARCA.empresa}</small>}</span></div>
         <div className="obra-atual">
           <small>Obra</small>
           <strong>{obra.codigo}</strong> — {obra.nome}
@@ -46,7 +48,7 @@ export function Layout() {
         <div className="usuario">
           {usuario.nome}
           <small>{NOME_PERFIL[perfil]}</small>
-          <button onClick={sair}>Sair</button>
+          <div className="linha-usuario"><button onClick={sair}>Sair</button><BotaoTema /></div>
         </div>
       </aside>
       <main className="conteudo">

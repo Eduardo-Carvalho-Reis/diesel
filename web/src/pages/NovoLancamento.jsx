@@ -147,7 +147,7 @@ function FormAbastecimento({ obra, param, refs, aoGravar }) {
           {eq && <button type="button" className="link" onClick={() => setF({ ...f, quebrado: true, leitura: '' })}>{nomeMed} quebrado?</button>}
         </Campo>
         )}
-        <Campo rotulo="Litros" obrigatorio erro={erros.litros} dica={acimaTanque ? <span style={{ color: "#b42318", fontWeight: 600 }}>⚠ Mais do que cabe no tanque do {eq.codigo} ({numero(capTanque, 0)} L). Só grava com justificativa.</span> : capTanque !== null ? `Tanque de ${numero(capTanque, 0)} L` : ""}><input inputMode="decimal" value={f.litros} onChange={set('litros')} placeholder="ex.: 180" /></Campo>
+        <Campo rotulo="Litros" obrigatorio erro={erros.litros} dica={acimaTanque ? <span style={{ color: "var(--alerta)", fontWeight: 600 }}>⚠ Mais do que cabe no tanque do {eq.codigo} ({numero(capTanque, 0)} L). Só grava com justificativa.</span> : capTanque !== null ? `Tanque de ${numero(capTanque, 0)} L` : ""}><input inputMode="decimal" value={f.litros} onChange={set('litros')} placeholder="ex.: 180" /></Campo>
         <Campo rotulo="Operador / motorista">
           <select value={f.operador_id} onChange={set('operador_id')}>
             <option value="">—</option>{refs.operadores.map((o) => <option key={o.id} value={o.id}>{o.nome}</option>)}

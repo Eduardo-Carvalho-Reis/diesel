@@ -72,7 +72,7 @@ function EditarPerfis({ usuario, obras, aoFechar }) {
     if (await envio.enviar(() => put(`/usuarios/${usuario.id}/obras`, corpo))) aoFechar(true);
   };
   return (
-    <div className="cartao" ref={caixa} style={{ background: '#fbfcfe', boxShadow: 'inset 3px 0 0 var(--ambar)' }}>
+    <div className="cartao" ref={caixa} style={{ background: 'var(--superficie-2)', boxShadow: 'inset 3px 0 0 var(--ambar)' }}>
       <h3>Obras e perfis de {usuario.nome}</h3>
       {usuario.recemCriado && <div className="msg ok">Usuário criado. Agora escolha em qual obra ele vai trabalhar e com qual perfil.</div>}
       <p className="sub">Escolha o perfil em cada obra. Para <strong>trocar de obra</strong>: deixe "Sem acesso" na obra antiga e escolha o perfil na nova. Uma pessoa pode ter acesso a várias obras.</p>

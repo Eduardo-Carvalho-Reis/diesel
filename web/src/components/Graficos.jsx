@@ -42,7 +42,7 @@ export function Colunas({ dados, formatar, altura = 220, cor = COR_SERIE, rotulo
       <svg viewBox={`0 0 ${L} ${altura}`} role="img" aria-label="Gráfico de colunas" style={{ width: '100%', height: 'auto' }}>
         {passos.map((p) => (
           <g key={p}>
-            <line x1={margemE} x2={L - margemD} y1={y(p)} y2={y(p)} stroke="#e6eaf0" strokeWidth="1" />
+            <line x1={margemE} x2={L - margemD} y1={y(p)} y2={y(p)} stroke="var(--grade-grafico)" strokeWidth="1" />
             <text x={margemE - 8} y={y(p) + 4} textAnchor="end" className="eixo">{formatar(p)}</text>
           </g>
         ))}
@@ -51,13 +51,13 @@ export function Colunas({ dados, formatar, altura = 220, cor = COR_SERIE, rotulo
           return (
             <g key={i} onMouseEnter={() => setFoco(i)}>
               {/* área de toque maior que a barra */}
-              <rect x={margemE + i * passoX} y={margemT} width={passoX} height={alturaPlot} fill={foco === i ? '#f1f4f9' : 'transparent'} />
+              <rect x={margemE + i * passoX} y={margemT} width={passoX} height={alturaPlot} fill={foco === i ? 'var(--foco-grafico)' : 'transparent'} />
               <path d={caminhoBarra(x, y(d.valor), larguraBarra, alturaPlot + margemT - y(d.valor))} fill={cor} />
               {i % cadaRotulo === 0 && <text x={margemE + i * passoX + passoX / 2} y={altura - 8} textAnchor="middle" className="eixo">{rotuloX ? rotuloX(d) : d.rotulo}</text>}
             </g>
           );
         })}
-        <line x1={margemE} x2={L - margemD} y1={margemT + alturaPlot} y2={margemT + alturaPlot} stroke="#9aa6b8" strokeWidth="1" />
+        <line x1={margemE} x2={L - margemD} y1={margemT + alturaPlot} y2={margemT + alturaPlot} stroke="var(--eixo-grafico)" strokeWidth="1" />
       </svg>
       {f && (
         <div className="dica-grafico" style={{ left: `${((margemE + foco * passoX + passoX / 2) / L) * 100}%` }}>

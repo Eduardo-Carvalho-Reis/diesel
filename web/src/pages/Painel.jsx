@@ -17,7 +17,7 @@ function Indicador({ rotulo, valor, sub, alerta }) {
   );
 }
 
-const COR = { alta: ['#b42318', '#fef3f2', 'Grave'], media: ['#b54708', '#fffaeb', 'Atenção'], info: ['#475467', '#f9fafb', 'Aviso'] };
+const COR = { alta: ['var(--msg-erro-texto)', 'var(--alerta-fundo)', 'Grave'], media: ['var(--msg-aviso-texto)', 'var(--aviso-fundo)', 'Atenção'], info: ['var(--texto-2)', 'var(--superficie-2)', 'Aviso'] };
 
 /** Parâmetros errados e lançamentos que pedem conferência: fica no topo para chamar atenção. */
 function QuadroAlertas({ alertas }) {

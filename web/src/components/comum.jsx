@@ -123,7 +123,7 @@ export function EscolherFoto({ rotulo, foto, aoMudar, obrigatoria, erro }) {
           <button type="button" className="secundario" onClick={() => aoMudar(null)}>Remover</button>
         </div>
       ) : (
-        <input type="file" accept="image/jpeg,image/png,image/webp" capture="environment" style={{ background: '#fff' }}
+        <input type="file" accept="image/jpeg,image/png,image/webp" capture="environment" style={{ background: 'var(--superficie)' }}
           onChange={async (e) => { const f = e.target.files[0]; if (f) aoMudar(await comprimir(f)); }} />
       )}
     </Campo>
@@ -143,7 +143,7 @@ export function FotoAnexo({ anexo }) {
   return (
     <figure style={{ margin: 0 }}>
       {url ? <a href={url} target="_blank" rel="noreferrer"><img src={url} alt={NOME[anexo.categoria]} style={{ width: 150, height: 150, objectFit: 'cover', borderRadius: 6, border: '1px solid var(--borda)' }} /></a>
-        : <div style={{ width: 150, height: 150, background: '#eef1f5', borderRadius: 6 }} />}
+        : <div style={{ width: 150, height: 150, background: 'var(--superficie-3)', borderRadius: 6 }} />}
       <figcaption style={{ fontSize: 12, color: 'var(--texto-2)' }}>{NOME[anexo.categoria]}</figcaption>
     </figure>
   );
